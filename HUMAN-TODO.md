@@ -1,0 +1,2 @@
+- [ ] Review C4 drawings
+- [ ] Review and correct adr.md
