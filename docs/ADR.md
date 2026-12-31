@@ -5,13 +5,13 @@
 | 001 | Hexagonal architecture | Accepted | 2026-12-30 |
 | 002 | .NET 10, MAUI, Blazor Hybrid | Accepted | 2026-12-30 |
 | 003 | Android only | Accepted | 2026-12-30 |
-| 004 | SQLite for local persistence | Accepted | 2026-12-30 |
+| 004 | SQLite for local persistence | Accepted | 2026-12-31 |
 | 005 | Self-hosted PocketBase as sync server | Accepted | 2026-12-30 |
 | 006 | Offline first | Accepted | 2026-12-30 |
-| 007 | Last-write-wins per record | Proposed | 2026-12-30 |
-| 008 | Client-generated, PocketBase-compatible IDs | Proposed | 2026-12-30 |
+| 007 | Last-write-wins per record, amounts as deltas | Accepted | 2026-12-31 |
+| 008 | App-owned UUIDs, mapped to PocketBase IDs in the sync adapter | Accepted | 2026-12-31 |
 | 009 | Dirty flag, tombstones, server-time pull cursor | Proposed | 2026-12-30 |
-| 010 | Foreground-only sync | Proposed | 2026-12-30 |
+| 010 | Foreground sync, plus a background push of pending changes | Accepted | 2026-12-31 |
 | 011 | One PocketBase account per household | Proposed | 2026-12-30 |
 | 012 | On-device expiry alerts | Proposed | 2026-12-30 |
 | 013 | sqlite-net-pcl with hand-written SQL migrations | Proposed | 2026-12-30 |
@@ -42,9 +42,16 @@ All household phones run Android. Only `net10.0-android` is built and tested. Co
 
 ## 004 SQLite for local persistence
 
-**Accepted** · 2026-12-30
+**Accepted** · 2026-12-30 · amended 2026-12-31
 
 Offline first (006) means the device holds the full dataset. That data is relational and must be filterable by name, date, type and tag.
+
+There are two database files, each owned by one adapter:
+
+- `inventory.db` belongs to the SQLite adapter and holds the domain data.
+- `sync.db` belongs to the PocketBase adapter and holds the sync state (008, 009).
+
+Each file has its own migrations. Without sync configured, `sync.db` is never created. Deleting it resets sync.
 
 *Rejected:* Realm, because its device sync is deprecated and would duplicate PocketBase. LiteDB, because it is weaker at relational filtering.
 
@@ -66,33 +73,72 @@ The app is used in places with poor signal. All reads and writes go to local SQL
 
 *Consequence:* devices can briefly disagree, which is acceptable for a home inventory.
 
-## 007 Last-write-wins per record
+## 007 Last-write-wins per record, amounts as deltas
 
-**Proposed** · 2026-12-30
+**Accepted** · 2026-12-31
 
-When two devices edit the same record offline, the higher `modifiedAt` wins, and ties go to the higher device ID. Deletes follow the same rule.
+The app serves one household of at most 5 people, so conflicts are rare. Two rules apply:
 
-*Known gap:* if two people change the same item's amount while both are offline, one change is lost. If that hurts in practice, model amounts as stock movements.
+- **Fields other than amount:** when two devices edit the same record offline, the higher `modifiedAt` wins, and ties go to the higher device ID. Deletes follow the same rule.
+- **Amount:** synced as a delta, not a value. Concurrent edits tend to go the same way ("used one" on two phones), and LWW on the absolute value would lose one of them. Each device accumulates its unpushed change and pushes it with PocketBase's `amount+` / `amount-` modifiers, so concurrent changes add up. Setting an exact amount (after counting) becomes a delta against the local value.
 
-## 008 Client-generated, PocketBase-compatible IDs
+*Consequence:* if a push reaches the server but the response is lost, the retry applies the delta twice. This is accepted as rare for a household. If it shows up in practice, move to a stock movements table with client IDs, which makes retries idempotent.
 
-**Proposed** · 2026-12-30
+*Rejected:* LWW per field, because different fields of one item are rarely edited at once. A stock movements table, because it is more schema than needed while no usage history is wanted. Asking the user to resolve, because it goes against the minimal UX.
 
-Records created offline need a stable ID before the server sees them. The device generates IDs in PocketBase's format (15 chars of `[a-z0-9]`), and the same ID is used locally and on the server, so no mapping table is needed.
+## 008 App-owned UUIDs, mapped to PocketBase IDs in the sync adapter
+
+**Accepted** · 2026-12-31
+
+Records created offline need a stable ID before the server sees them. The ID format belongs to Core, not to the sync server.
+
+- **UUIDs everywhere in our data:** the device generates a UUIDv7 (`Guid.CreateVersion7()`). Core, `inventory.db` and all references between records use only this UUID.
+- **On the server:** each PocketBase collection has a `clientId` text field with a unique index. References are stored as UUID text fields, not PocketBase relation fields. We need neither `expand` nor cascade delete, because the app joins locally and deletes are tombstones.
+- **Mapping:** PocketBase keeps its own `id`. The PocketBase adapter maps `clientId → id` in `sync.db` (`remote_ids`). A create stores the returned `id`, and every pulled record fills in its pair.
+- **Recovery:** the mapping is a cache, rebuildable from the server, because every record carries its `clientId`.
+  - A retried create that fails on the unique `clientId` index is resolved by looking the record up by `clientId`.
+  - A PATCH that returns 404 drops the mapping and creates the record again.
+
+*Consequence:* relation-based API rules are unavailable. That is fine with one household account (011), but must be revisited if per-person accounts arrive.
+
+*Rejected:* IDs in PocketBase's own format, because the server's format would leak into Core and the local schema. UUIDs as PocketBase's `id`, because the `id` field of every collection would have to be reconfigured, which ties us to a setting of pre-1.0 PocketBase.
 
 ## 009 Dirty flag, tombstones, server-time pull cursor
 
 **Proposed** · 2026-12-30
 
-Synced rows carry `modifiedAt`, `modifiedBy`, `deleted` and `isDirty`. A push sends the dirty rows. A pull then fetches records whose server `updated` time is past a per-collection cursor. Server time is used so that device clock errors cannot cause missed records.
+Synced rows carry `modifiedAt`, `modifiedBy`, `deleted` and `isDirty`. Items also carry `pendingAmountDelta`, the amount change not yet pushed (007).
+
+- **Push:** first the dirty rows, with amount left out of the payload.
+  - Rows never pushed before are created with their full current amount, and their delta is cleared.
+  - Then each non-zero `pendingAmountDelta` goes as an `amount+` / `amount-` update to the mapped PocketBase `id` (008). It is cleared once the server confirms it.
+- **Pull:** next, fetch records whose server `updated` time is past a per-collection cursor kept in `sync.db`. Server time is used so that device clock errors cannot cause missed records. After a successful push, the server's amount is taken as the local amount.
+- **Cursor rule:** no transaction spans `inventory.db` and `sync.db`. So the cursor advances only after the pulled changes are written locally. A crash in between re-pulls the same records, and applying them again gives the same result under 007.
 
 *Rejected:* an operation outbox. It is more exact but adds more code, and becomes necessary only if 007 moves to stock movements.
 
-## 010 Foreground-only sync
+## 010 Foreground sync, plus a background push of pending changes
 
-**Proposed** · 2026-12-30
+**Accepted** · 2026-12-31
 
-Sync runs on app start, on resume, a few seconds after a local change, and on pull-to-refresh. There is no background or realtime sync in v1, because that would mean more Android-specific code for little gain. PocketBase realtime is a candidate for v2.
+The household case that matters: someone marks the last milk as used, closes the app, and their partner checks the app in the shop. The change must leave the phone even if the app was closed straight away or had no signal.
+
+- **Full sync (push, then pull):**
+  - on app start and on resume;
+  - a few seconds after the last local change (debounced);
+  - on pull-to-refresh.
+- **Push when the app goes to the background.**
+- **Retry in the background:** if that push fails, or changes are still pending, schedule a one-off WorkManager job with a network constraint. It pushes once the network returns.
+  - The job is enqueued as unique work, so there is only ever one pending.
+  - It only pushes. Pulling stays a foreground activity.
+- The scheduling sits behind a port in Core, with the WorkManager code in the Android platform adapter.
+
+*Consequence:* the background job and the foreground sync can overlap, so sync runs behind a single lock. The worker gets the sync service from the app's DI container, so the same Core code runs in both places.
+
+*Rejected:*
+- Periodic background sync, because the app pulls on open, so it adds Android code and battery cost for little gain.
+- PocketBase realtime (SSE), because it only helps when two phones have the app open at once. It is a candidate for v2.
+- FCM push, for the same reasons as in 012.
 
 ## 011 One PocketBase account per household
 
@@ -125,6 +171,5 @@ We use sqlite-net-pcl inside the SQLite adapter only. Schema changes are numbere
 These need answers before the proposed records can be accepted:
 
 1. **Users (011):** is one shared household account enough?
-2. **Amounts (007):** how likely are concurrent amount edits? If likely, switch to stock movements.
-3. **Alerts (012):** expiry only, or low stock too? What default threshold?
-4. **Domain:** is type a fixed list or user-defined? Can an item have several tags? Are locations nested?
+2. **Alerts (012):** expiry only, or low stock too? What default threshold? Should the daily check pull first, so it does not alert on items another phone already used?
+3. **Domain:** is type a fixed list or user-defined? Can an item have several tags? Are locations nested?
