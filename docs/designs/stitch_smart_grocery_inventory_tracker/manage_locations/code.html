@@ -218,8 +218,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Six-Tab Bottom Navigation (exact shell parity with sibling screens) -->
-    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+    <!-- Five-Tab Bottom Navigation (exact shell parity with sibling screens) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
       <a href="../grocery-inventory/GroceryInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Inventory</span>
@@ -241,11 +241,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <a href="ManageLocations.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-light-surface-variant text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
         <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shelves</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Locations</span>
-      </a>
-
-      <a href="../item-log/ItemLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
       </a>
 
       <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
@@ -349,10 +344,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="d255433d7675cf44===../../images/fridge_zone.jpg">
+  <script data-stitch-original-script="b35110de3a66611a===../../images/fridge_zone.jpg">
     (function () {
       const locations = [
-        { id: 1, name: 'Fridge', icon: 'kitchen', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAUZKhvBWoz9gddiEpgCRFP3ci17Zo_XNuYcAt0y9A8LFEMUokcLLgxPZqCRX6MtpvM93gzVGZfS4dmBqNfyM1HcBiK1FgIY0hDKNsau4YZ5jfttXn2jyzcysBSBENNnG4oEZOQY5HUx4ALeXOI5Scm1xtZzetiCVrFL1uxYgLamBpHrsCgtQC6DG9P9pWW7W0RQ2X3qvhIXTPsbu1YXUcXVOFGo8V7gK0NzGBhZPsuvuUM4vk', climate: '4°C · Chilled', alertLead: '3d before', lowStockAlerts: true, packs: 7, items: 3 },
+        { id: 1, name: 'Fridge', icon: 'kitchen', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAuEFE1kSRDF32m0-nTXsH4Sz9VpcNTF83O9FJN7cW4JXeoMSunIWG4TXzgfXAm2BPQjZvLCCwDHY8NfOO-TtA-R5KKrFwf64pzSYnZmI7jQ67-eUE_qoqDqk4ef4s5CvSGlnKdUmj3764kPjhQacMjJRebNvzrf3aGgTHY3akyX6158Suoj7FQdF0IBv7fiMLk6RSRJ_6GuOXjDA4E-v1q_So0IRIZqiJSFbGqooEOI-EVZGA', climate: '4°C · Chilled', alertLead: '3d before', lowStockAlerts: true, packs: 7, items: 3 },
         { id: 2, name: 'Freezer', icon: 'ac_unit', photo: '', climate: '-18°C · Frozen', alertLead: '14d before', lowStockAlerts: true, packs: 2, items: 1 },
         { id: 3, name: 'Pantry', icon: 'shelves', photo: '', climate: 'Dry · Ambient', alertLead: '7d before', lowStockAlerts: true, packs: 3, items: 1 },
         { id: 4, name: 'Counter', icon: 'countertops', photo: '', climate: 'Room temp', alertLead: '2d before', lowStockAlerts: false, packs: 4, items: 1 }

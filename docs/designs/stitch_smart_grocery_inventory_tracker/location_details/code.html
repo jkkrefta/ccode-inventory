@@ -257,24 +257,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
-          <!-- Zone / Temp & Alert Lead Time -->
-          <div class="grid grid-cols-2 gap-gutter-sm">
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="loc-detail-climate" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Zone / temp</label>
-              <input id="loc-detail-climate" type="text" value="4°C · Chilled" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
-            </div>
-
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="loc-detail-alert" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Expiry alert</label>
-              <select id="loc-detail-alert" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
-                <option value="2d before">2d before</option>
-                <option value="3d before" selected>3d before</option>
-                <option value="7d before">7d before</option>
-                <option value="14d before">14d before</option>
-              </select>
-            </div>
-          </div>
-
           <!-- Low-stock Alerts Toggle -->
           <label class="flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant">
             <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Include in low-stock alerts</span>
@@ -335,8 +317,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     </main>
 
-    <!-- Six-Tab Bottom Navigation (exact shell parity with sibling screens) -->
-    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+    <!-- Five-Tab Bottom Navigation (exact shell parity with sibling screens) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-5 gap-gutter-xs">
       <a href="../grocery-inventory/GroceryInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Inventory</span>
@@ -360,11 +342,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Locations</span>
       </a>
 
-      <a href="../item-log/ItemLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
-        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
-        <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
-      </a>
-
       <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
         <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
         <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
@@ -373,7 +350,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="d255433d7675cf44===../../images/fridge_zone.jpg">
+  <script data-stitch-original-script="b35110de3a66611a===../../images/fridge_zone.jpg">
     (function () {
       const headerTitle = document.getElementById('header-loc-title');
       const nameInput = document.getElementById('loc-detail-name');
@@ -387,7 +364,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const saveToastText = document.getElementById('loc-save-toast-text');
       const form = document.getElementById('edit-location-form');
 
-      let currentPhoto = 'https://lh3.googleusercontent.com/aida/ALJJyrAUZKhvBWoz9gddiEpgCRFP3ci17Zo_XNuYcAt0y9A8LFEMUokcLLgxPZqCRX6MtpvM93gzVGZfS4dmBqNfyM1HcBiK1FgIY0hDKNsau4YZ5jfttXn2jyzcysBSBENNnG4oEZOQY5HUx4ALeXOI5Scm1xtZzetiCVrFL1uxYgLamBpHrsCgtQC6DG9P9pWW7W0RQ2X3qvhIXTPsbu1YXUcXVOFGo8V7gK0NzGBhZPsuvuUM4vk';
+      let currentPhoto = 'https://lh3.googleusercontent.com/aida/ALJJyrAuEFE1kSRDF32m0-nTXsH4Sz9VpcNTF83O9FJN7cW4JXeoMSunIWG4TXzgfXAm2BPQjZvLCCwDHY8NfOO-TtA-R5KKrFwf64pzSYnZmI7jQ67-eUE_qoqDqk4ef4s5CvSGlnKdUmj3764kPjhQacMjJRebNvzrf3aGgTHY3akyX6158Suoj7FQdF0IBv7fiMLk6RSRJ_6GuOXjDA4E-v1q_So0IRIZqiJSFbGqooEOI-EVZGA';
 
       function syncPhotoSlot() {
         if (currentPhoto) {
