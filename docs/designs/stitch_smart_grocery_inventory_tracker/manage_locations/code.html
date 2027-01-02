@@ -266,28 +266,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <input id="loc-name-input" type="text" required placeholder="e.g. Wine Fridge" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
           </div>
 
-          <input id="loc-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
-
-          <div class="flex flex-col gap-gutter-xs">
-            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Location picture <span class="text-light-on-surface-variant">(optional)</span></span>
-            <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-gutter-sm">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <div id="loc-sheet-photo-preview" class="w-11 h-11 rounded-xs border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant flex items-center justify-center overflow-hidden shrink-0">
-                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
-                </div>
-                <span id="loc-sheet-photo-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Optional zone photo</span>
-              </div>
-              <div class="flex items-center gap-gutter-xs shrink-0">
-                <button id="loc-sheet-upload-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm">
-                  <span data-design-text-token="label-sm">Choose</span>
-                </button>
-                <button id="loc-sheet-remove-photo-btn" type="button" hidden class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-error hover:bg-light-error-container font-label text-label-sm">
-                  <span data-design-text-token="label-sm">Remove</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
           <div class="flex flex-col gap-gutter-xs">
             <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Choose icon <span class="text-light-primary">(required)</span></span>
             <div id="icon-picker-grid" class="grid grid-cols-6 gap-gutter-xs">
@@ -344,19 +322,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="b35110de3a66611a===../../images/fridge_zone.jpg">
+  <script>
     (function () {
       const locations = [
-        { id: 1, name: 'Fridge', icon: 'kitchen', photo: 'https://lh3.googleusercontent.com/aida/ALJJyrAuEFE1kSRDF32m0-nTXsH4Sz9VpcNTF83O9FJN7cW4JXeoMSunIWG4TXzgfXAm2BPQjZvLCCwDHY8NfOO-TtA-R5KKrFwf64pzSYnZmI7jQ67-eUE_qoqDqk4ef4s5CvSGlnKdUmj3764kPjhQacMjJRebNvzrf3aGgTHY3akyX6158Suoj7FQdF0IBv7fiMLk6RSRJ_6GuOXjDA4E-v1q_So0IRIZqiJSFbGqooEOI-EVZGA', climate: '4°C · Chilled', alertLead: '3d before', lowStockAlerts: true, packs: 7, items: 3 },
-        { id: 2, name: 'Freezer', icon: 'ac_unit', photo: '', climate: '-18°C · Frozen', alertLead: '14d before', lowStockAlerts: true, packs: 2, items: 1 },
-        { id: 3, name: 'Pantry', icon: 'shelves', photo: '', climate: 'Dry · Ambient', alertLead: '7d before', lowStockAlerts: true, packs: 3, items: 1 },
-        { id: 4, name: 'Counter', icon: 'countertops', photo: '', climate: 'Room temp', alertLead: '2d before', lowStockAlerts: false, packs: 4, items: 1 }
+        { id: 1, name: 'Fridge', icon: 'kitchen', climate: '4°C · Chilled', alertLead: '3d before', lowStockAlerts: true, packs: 7, items: 3 },
+        { id: 2, name: 'Freezer', icon: 'ac_unit', climate: '-18°C · Frozen', alertLead: '14d before', lowStockAlerts: true, packs: 2, items: 1 },
+        { id: 3, name: 'Pantry', icon: 'shelves', climate: 'Dry · Ambient', alertLead: '7d before', lowStockAlerts: true, packs: 3, items: 1 },
+        { id: 4, name: 'Counter', icon: 'countertops', climate: 'Room temp', alertLead: '2d before', lowStockAlerts: false, packs: 4, items: 1 }
       ];
 
       let editingId = null;
       let selectedIcon = 'kitchen';
-      let selectedPhoto = '';
-      let directPhotoLocId = null;
 
       const listEl = document.getElementById('locations-list');
       const metricCount = document.getElementById('metric-location-count');
@@ -366,24 +342,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const climateInput = document.getElementById('loc-climate-input');
       const alertSelect = document.getElementById('loc-alert-select');
       const lowStockToggle = document.getElementById('loc-lowstock-toggle');
-      const locPhotoInput = document.getElementById('loc-photo-input');
-      const sheetPhotoPreview = document.getElementById('loc-sheet-photo-preview');
-      const sheetPhotoLabel = document.getElementById('loc-sheet-photo-label');
-      const sheetRemovePhotoBtn = document.getElementById('loc-sheet-remove-photo-btn');
-
-      function syncSheetPhoto() {
-        if (selectedPhoto) {
-          sheetPhotoPreview.className = 'w-11 h-11 rounded-xs border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center overflow-hidden shrink-0';
-          sheetPhotoPreview.innerHTML = `<img src="${selectedPhoto}" alt="Location preview" class="w-full h-full object-cover" />`;
-          sheetPhotoLabel.textContent = 'Zone photo attached';
-          sheetRemovePhotoBtn.hidden = false;
-        } else {
-          sheetPhotoPreview.className = 'w-11 h-11 rounded-xs border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant flex items-center justify-center overflow-hidden shrink-0';
-          sheetPhotoPreview.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>';
-          sheetPhotoLabel.textContent = 'Optional zone photo';
-          sheetRemovePhotoBtn.hidden = true;
-        }
-      }
 
       function syncIconButtons() {
         document.querySelectorAll('.icon-choice-btn').forEach(btn => {
@@ -410,35 +368,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const itemLabel = loc.items === 1 ? '1 item' : `${loc.items} items`;
           const packLabel = loc.packs === 1 ? '1 pack' : `${loc.packs} packs`;
 
-          const photoBtnHtml = loc.photo
-            ? `
-              <button
-                data-photo-loc="${loc.id}"
-                type="button"
-                aria-label="Change ${loc.name} picture"
-                class="w-11 h-11 rounded-sm overflow-hidden border border-light-outline-variant bg-light-surface-container-low shrink-0 hover:opacity-90 active:scale-95 transition-opacity duration-state-change ease-state-change"
-              >
-                <img src="${loc.photo}" alt="${loc.name}" class="w-full h-full object-cover" />
-              </button>
-            `
-            : `
-              <button
-                data-photo-loc="${loc.id}"
-                type="button"
-                aria-label="Add ${loc.name} picture"
-                class="inline-flex items-center justify-center w-11 h-11 rounded-sm bg-light-surface-container-low text-light-on-surface-variant border border-dashed border-light-outline-variant hover:bg-light-surface-variant hover:text-light-primary active:scale-95 transition-colors duration-state-change ease-state-change shrink-0"
-              >
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>
-              </button>
-            `;
-
           card.innerHTML = `
             <div class="flex items-center gap-gutter-md min-w-0 flex-1">
-              <div class="flex flex-col gap-gutter-xs shrink-0">
-                <div class="w-11 h-11 rounded-sm bg-light-surface-variant text-light-primary flex items-center justify-center">
-                  <span class="material-symbols-outlined text-headline-md" aria-hidden="true">${loc.icon}</span>
-                </div>
-                ${photoBtnHtml}
+              <div class="w-11 h-11 rounded-sm bg-light-surface-variant text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">${loc.icon}</span>
               </div>
               <div class="min-w-0 flex flex-col gap-gutter-xs">
                 <h2 class="font-title text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">${loc.name}</h2>
@@ -473,7 +406,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           alertSelect.value = loc.alertLead;
           lowStockToggle.checked = loc.lowStockAlerts;
           selectedIcon = loc.icon;
-          selectedPhoto = loc.photo || '';
         } else {
           editingId = null;
           sheetTitle.textContent = 'New location';
@@ -482,57 +414,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           alertSelect.value = '7d before';
           lowStockToggle.checked = true;
           selectedIcon = 'shelves';
-          selectedPhoto = '';
         }
-        syncSheetPhoto();
         syncIconButtons();
         backdrop.hidden = false;
       }
 
       listEl.addEventListener('click', (e) => {
-        const photoBtn = e.target.closest('button[data-photo-loc]');
-        if (photoBtn) {
-          directPhotoLocId = Number(photoBtn.getAttribute('data-photo-loc'));
-          locPhotoInput.click();
-          return;
-        }
         const btn = e.target.closest('button[data-edit-loc]');
         if (!btn) return;
         const id = Number(btn.getAttribute('data-edit-loc'));
         const loc = locations.find(l => l.id === id);
         if (loc) openSheet(loc);
-      });
-
-      document.getElementById('loc-sheet-upload-btn').addEventListener('click', () => {
-        directPhotoLocId = null;
-        locPhotoInput.click();
-      });
-
-      sheetRemovePhotoBtn.addEventListener('click', () => {
-        selectedPhoto = '';
-        syncSheetPhoto();
-      });
-
-      locPhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            if (directPhotoLocId !== null) {
-              const loc = locations.find(l => l.id === directPhotoLocId);
-              if (loc) {
-                loc.photo = ev.target.result;
-                renderLocations();
-              }
-              directPhotoLocId = null;
-            } else {
-              selectedPhoto = ev.target.result;
-              syncSheetPhoto();
-            }
-          };
-          reader.readAsDataURL(file);
-        }
-        locPhotoInput.value = '';
       });
 
       document.getElementById('add-new-location-btn').addEventListener('click', () => openSheet(null));
@@ -564,7 +456,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           if (loc) {
             loc.name = name;
             loc.icon = selectedIcon;
-            loc.photo = selectedPhoto;
             loc.climate = climate;
             loc.alertLead = alertLead;
             loc.lowStockAlerts = lowStockAlerts;
@@ -574,7 +465,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             id: Date.now(),
             name,
             icon: selectedIcon,
-            photo: selectedPhoto,
             climate,
             alertLead,
             lowStockAlerts,

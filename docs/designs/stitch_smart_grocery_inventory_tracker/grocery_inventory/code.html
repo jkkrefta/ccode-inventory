@@ -196,27 +196,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Hero Metric Summary Card -->
       <!-- COMPONENT: card-elevated -->
-      <section aria-label="Inventory summary" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-2 gap-gutter-md items-stretch">
-        <div class="flex flex-col justify-between gap-gutter-xs pr-gutter-sm border-r border-light-outline-variant">
+      <section aria-label="Inventory summary" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
           <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">In stock</span>
           <div class="flex items-center gap-gutter-xs">
             <span id="metric-total-items" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">6</span>
             <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">items</span>
           </div>
-          <span id="metric-total-units" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16 packs total</span>
         </div>
-
-        <button id="quick-lowstock-btn" type="button" class="flex flex-col justify-between gap-gutter-xs text-left rounded-xs p-gutter-xs hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-          <span class="font-label text-label-sm text-warning flex items-center gap-gutter-xs" data-design-text-token="label-sm">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory</span>
-            <span>Low stock</span>
-          </span>
-          <div class="flex items-center gap-gutter-xs">
-            <span id="metric-lowstock-items" class="font-display text-display-lg-mobile text-warning tabular-nums" data-design-text-token="display-lg-mobile">2</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">items</span>
-          </div>
-          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tap to filter</span>
-        </button>
+        <span id="metric-total-units" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16 packs total</span>
       </section>
 
       <!-- Search & Tag Filter Controls -->
@@ -254,12 +242,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label-sm" data-design-text-token="label-sm">Counter</span>
           </button>
 
-          <!-- Stock & Packaging Tags -->
-          <button data-filter-tag="Low stock" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">Low stock</span>
-          </button>
-
+          <!-- Packaging Tag -->
           <button data-filter-tag="Multi-size" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_agenda</span>
             <span class="font-label text-label-sm" data-design-text-token="label-sm">Multi-size</span>
@@ -405,7 +388,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="b87745e63220799c===../../images/yogurt_cup_pkg.jpg">
+  <script data-stitch-original-script="5832319b9c16e315===../../images/yogurt_cup_pkg.jpg">
     (function () {
       const locationIcons = {
         Fridge: 'kitchen',
@@ -421,7 +404,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Fridge',
           category: 'Dairy',
           packages: [
-            { id: '1a', size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrB3e2BD9wj5J4YjaEjJkgO_YGnZ8mQg9lVlBxFn2cK3dzssT2BzSzE6uUQYDN07gs06x1tHkb-ke7UZYkTkalqNlM-wiObRJNuQu5vYNWuD-eImTpp5zGoCcx_bmfK34j3n8tiLcARyoY7tGA0bZ2yOD3PNjEqfdpnwyYFi8eweLYCSRJVSlkjb6FaLUqHrpjxmNyVU-lm7bMRx-MG1_u3VSdIFpLKbloVWSTqZTzeCcU33jpZ80uFe' },
+            { id: '1a', size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDtIkoFCgtzWwK7nfhEikZ6rxkCCUc7N8eaVfXLqc8JKWTrpd-r9CF5BI_pFelMPXLPb6inMjURgp3QKBkbQ-WRNjIRzMeefY9NYuc7cFwQuLQTQkTGG8LnqAKxNeltbFvNsEOI8wCJ__xoB_-_o0PlgD6nAVBMuudTYEf0qCMrdI2o2yGZ3K90QcoNJslQ6UG0n-yP1mt-kYqppn55J44ep9BETUh_agpCFe_LvOESbMkO9ceiYPut' },
             { id: '1b', size: '500g tub', count: 1, photo: '' }
           ]
         },
@@ -485,7 +468,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const filterCountLabel = document.getElementById('filter-count-label');
       const metricTotalItems = document.getElementById('metric-total-items');
       const metricTotalUnits = document.getElementById('metric-total-units');
-      const metricLowstockItems = document.getElementById('metric-lowstock-items');
 
       function getTotalCount(item) {
         return item.packages.reduce((sum, p) => sum + p.count, 0);
@@ -493,7 +475,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function getItemTags(item) {
         const tags = [item.location, item.category];
-        if (getTotalCount(item) <= 1) tags.push('Low stock');
         if (item.packages.length > 1) tags.push('Multi-size');
         return tags;
       }
@@ -501,10 +482,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function updateMetrics() {
         const inStock = items.filter(i => getTotalCount(i) > 0);
         const totalPacks = inStock.reduce((sum, i) => sum + getTotalCount(i), 0);
-        const lowCount = inStock.filter(i => getTotalCount(i) <= 1).length;
         metricTotalItems.textContent = String(inStock.length);
         metricTotalUnits.textContent = totalPacks + (totalPacks === 1 ? ' pack total' : ' packs total');
-        metricLowstockItems.textContent = String(lowCount);
       }
 
       function syncTagButtons() {
@@ -561,9 +540,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           const locIcon = locationIcons[item.location] || 'inventory_2';
           const totalCount = getTotalCount(item);
-          const lowStockBadge = totalCount <= 1
-            ? '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Low stock</span>'
-            : '';
 
           const packageRowsHtml = item.packages.map(pkg => `
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
@@ -625,7 +601,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                     <span>${item.location}</span>
                   </span>
                   <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">${item.category}</span>
-                  ${lowStockBadge}
                 </div>
               </div>
               <span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${totalCount} total</span>
@@ -716,16 +691,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       document.getElementById('clear-all-filters-btn').addEventListener('click', clearAllFilters);
       document.getElementById('empty-clear-btn').addEventListener('click', clearAllFilters);
-
-      document.getElementById('quick-lowstock-btn').addEventListener('click', () => {
-        if (activeTags.has('Low stock')) {
-          activeTags.delete('Low stock');
-        } else {
-          activeTags.add('Low stock');
-        }
-        syncTagButtons();
-        renderList();
-      });
 
       const backdrop = document.getElementById('add-item-backdrop');
       document.getElementById('open-add-sheet-btn').addEventListener('click', () => {
