@@ -325,8 +325,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </a>
     </nav>
 
-    <input id="inv-pkg-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
-
     <!-- Add Item Bottom Sheet -->
     <div id="add-item-backdrop" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-end justify-center">
       <div id="add-item-sheet" role="dialog" aria-modal="true" aria-labelledby="add-sheet-title" class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest border-t border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
@@ -378,6 +376,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </div>
           </div>
 
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-item-expiry" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Expiry date <span class="font-body text-body-sm text-light-on-surface-variant">(optional)</span></label>
+            <input id="new-item-expiry" type="date" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+          </div>
+
           <!-- COMPONENT: button-primary -->
           <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
             <span class="font-label text-label-lg" data-design-text-token="label-lg">Save to inventory</span>
@@ -388,7 +391,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="5832319b9c16e315===../../images/yogurt_cup_pkg.jpg">
+  <script>
     (function () {
       const locationIcons = {
         Fridge: 'kitchen',
@@ -404,8 +407,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Fridge',
           category: 'Dairy',
           packages: [
-            { id: '1a', size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrDtIkoFCgtzWwK7nfhEikZ6rxkCCUc7N8eaVfXLqc8JKWTrpd-r9CF5BI_pFelMPXLPb6inMjURgp3QKBkbQ-WRNjIRzMeefY9NYuc7cFwQuLQTQkTGG8LnqAKxNeltbFvNsEOI8wCJ__xoB_-_o0PlgD6nAVBMuudTYEf0qCMrdI2o2yGZ3K90QcoNJslQ6UG0n-yP1mt-kYqppn55J44ep9BETUh_agpCFe_LvOESbMkO9ceiYPut' },
-            { id: '1b', size: '500g tub', count: 1, photo: '' }
+            { id: '1a', size: '150g cup', count: 3, expiry: 'Jan 02' },
+            { id: '1b', size: '500g tub', count: 1, expiry: '' }
           ]
         },
         {
@@ -414,8 +417,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Fridge',
           category: 'Produce',
           packages: [
-            { id: '2a', size: '140g bag', count: 1 },
-            { id: '2b', size: '280g clamshell', count: 1 }
+            { id: '2a', size: '140g bag', count: 1, expiry: 'Jan 04' },
+            { id: '2b', size: '280g clamshell', count: 1, expiry: '' }
           ]
         },
         {
@@ -424,7 +427,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Counter',
           category: 'Produce',
           packages: [
-            { id: '3a', size: 'Loose pc', count: 4 }
+            { id: '3a', size: 'Loose pc', count: 4, expiry: 'Jan 06' }
           ]
         },
         {
@@ -433,8 +436,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Pantry',
           category: 'Grains',
           packages: [
-            { id: '4a', size: '1kg bag', count: 2 },
-            { id: '4b', size: '500g jar', count: 1 }
+            { id: '4a', size: '1kg bag', count: 2, expiry: '' },
+            { id: '4b', size: '500g jar', count: 1, expiry: '' }
           ]
         },
         {
@@ -443,7 +446,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Freezer',
           category: 'Protein',
           packages: [
-            { id: '5a', size: '400g bag', count: 2 }
+            { id: '5a', size: '400g bag', count: 2, expiry: 'Mar 15' }
           ]
         },
         {
@@ -452,7 +455,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           location: 'Fridge',
           category: 'Dairy',
           packages: [
-            { id: '6a', size: '250g wedge', count: 1 }
+            { id: '6a', size: '250g wedge', count: 1, expiry: 'Feb 18' }
           ]
         }
       ];
@@ -543,21 +546,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           const packageRowsHtml = item.packages.map(pkg => `
             <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
-              <div class="flex items-center gap-gutter-sm min-w-0">
-                <button
-                  type="button"
-                  data-action="photo"
-                  data-id="${item.id}"
-                  data-pkg-id="${pkg.id}"
-                  aria-label="${pkg.photo ? 'Change ' + pkg.size + ' packaging photo' : 'Add ' + pkg.size + ' packaging photo'}"
-                  class="w-8 h-8 rounded-xs overflow-hidden shrink-0 inline-flex items-center justify-center ${pkg.photo ? 'border border-light-outline-variant bg-light-surface-container-lowest' : 'border border-dashed border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary'}"
-                >
-                  ${pkg.photo
-                    ? `<img src="${pkg.photo}" alt="${pkg.size} packaging" class="w-full h-full object-cover" />`
-                    : `<span class="material-symbols-outlined text-body-md" aria-hidden="true">add_a_photo</span>`
-                  }
-                </button>
+              <div class="min-w-0 flex flex-col gap-0.5">
                 <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">${pkg.size}</span>
+                ${pkg.expiry ? `<span class="inline-flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">event</span><span>Exp ${pkg.expiry}</span></span>` : ''}
               </div>
               <div class="flex items-center gap-gutter-xs shrink-0">
                 <button
@@ -626,9 +617,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      let pendingPhotoTarget = null;
-      const invPkgPhotoInput = document.getElementById('inv-pkg-photo-input');
-
       listEl.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-action]');
         if (!btn) return;
@@ -639,28 +627,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (!target) return;
         const pkg = target.packages.find(p => p.id === pkgId);
         if (!pkg) return;
-        if (action === 'photo') {
-          pendingPhotoTarget = pkg;
-          invPkgPhotoInput.click();
-          return;
-        }
         if (action === 'inc') pkg.count += 1;
         if (action === 'dec' && pkg.count > 0) pkg.count -= 1;
         updateMetrics();
         renderList();
-      });
-
-      invPkgPhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (file && pendingPhotoTarget) {
-          const reader = new FileReader();
-          reader.onload = (ev) => {
-            pendingPhotoTarget.photo = ev.target.result;
-            renderList();
-          };
-          reader.readAsDataURL(file);
-        }
-        invPkgPhotoInput.value = '';
       });
 
       searchInput.addEventListener('input', (e) => {
@@ -711,17 +681,25 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const size = document.getElementById('new-item-unit').value.trim() || '1 pack';
         const location = document.getElementById('new-item-location').value;
         const category = document.getElementById('new-item-category').value;
+        const rawExpiry = document.getElementById('new-item-expiry').value;
+        let expiry = '';
+        if (rawExpiry) {
+          const d = new Date(rawExpiry + 'T00:00:00');
+          if (!isNaN(d.getTime())) {
+            expiry = d.toLocaleDateString('en-US', { month: 'short', day: '2-digit' });
+          }
+        }
 
         const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase() && i.location === location);
         if (existing) {
-          existing.packages.push({ id: String(Date.now()), size, count });
+          existing.packages.push({ id: String(Date.now()), size, count, expiry });
         } else {
           items.unshift({
             id: Date.now(),
             name,
             location,
             category,
-            packages: [{ id: String(Date.now()), size, count }]
+            packages: [{ id: String(Date.now()), size, count, expiry }]
           });
         }
 

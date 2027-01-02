@@ -203,32 +203,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Location Identity & Visuals Card -->
         <section aria-label="Location details" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
-          <div class="flex items-start gap-gutter-md">
-            <!-- Stacked Mandatory Icon + Same-Size Optional Picture -->
-            <div class="flex flex-col gap-gutter-xs shrink-0">
-              <div id="loc-detail-icon-preview" class="w-11 h-11 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary">
-                <span id="loc-detail-icon-glyph" class="material-symbols-outlined text-title-md" aria-hidden="true">kitchen</span>
-              </div>
-              <button id="loc-detail-photo-btn" type="button" aria-label="Change location photo" class="w-11 h-11 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center overflow-hidden hover:border-light-primary">
-                <img id="loc-detail-photo-img" src="images/image_1.png" alt="Fridge zone photo" class="w-full h-full object-cover">
-              </button>
-              <input id="loc-detail-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
+          <div class="flex items-end gap-gutter-md">
+            <div id="loc-detail-icon-preview" class="w-11 h-11 rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center text-light-primary shrink-0">
+              <span id="loc-detail-icon-glyph" class="material-symbols-outlined text-title-md" aria-hidden="true">kitchen</span>
             </div>
 
-            <div class="flex-1 min-w-0 flex flex-col gap-gutter-sm">
-              <div class="flex flex-col gap-gutter-xs">
-                <label for="loc-detail-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Location name</label>
-                <input id="loc-detail-name" type="text" value="Fridge" required class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
-              </div>
-
-              <div class="flex flex-wrap items-center gap-gutter-xs">
-                <button id="loc-detail-upload-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant font-label text-label-sm">
-                  <span data-design-text-token="label-sm">Change photo</span>
-                </button>
-                <button id="loc-detail-remove-photo-btn" type="button" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-error hover:bg-light-error-container font-label text-label-sm">
-                  <span data-design-text-token="label-sm">Remove photo</span>
-                </button>
-              </div>
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <label for="loc-detail-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Location name</label>
+              <input id="loc-detail-name" type="text" value="Fridge" required class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
             </div>
           </div>
 
@@ -350,33 +332,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="b35110de3a66611a===../../images/fridge_zone.jpg">
+  <script>
     (function () {
       const headerTitle = document.getElementById('header-loc-title');
       const nameInput = document.getElementById('loc-detail-name');
       const iconGlyph = document.getElementById('loc-detail-icon-glyph');
       const iconBtns = document.querySelectorAll('.detail-icon-btn');
-      const photoBtn = document.getElementById('loc-detail-photo-btn');
-      const uploadBtn = document.getElementById('loc-detail-upload-btn');
-      const removePhotoBtn = document.getElementById('loc-detail-remove-photo-btn');
-      const photoInput = document.getElementById('loc-detail-photo-input');
       const saveToast = document.getElementById('loc-save-toast');
       const saveToastText = document.getElementById('loc-save-toast-text');
       const form = document.getElementById('edit-location-form');
-
-      let currentPhoto = 'https://lh3.googleusercontent.com/aida/ALJJyrAuEFE1kSRDF32m0-nTXsH4Sz9VpcNTF83O9FJN7cW4JXeoMSunIWG4TXzgfXAm2BPQjZvLCCwDHY8NfOO-TtA-R5KKrFwf64pzSYnZmI7jQ67-eUE_qoqDqk4ef4s5CvSGlnKdUmj3764kPjhQacMjJRebNvzrf3aGgTHY3akyX6158Suoj7FQdF0IBv7fiMLk6RSRJ_6GuOXjDA4E-v1q_So0IRIZqiJSFbGqooEOI-EVZGA';
-
-      function syncPhotoSlot() {
-        if (currentPhoto) {
-          photoBtn.className = 'w-11 h-11 rounded-sm border border-light-outline-variant bg-light-surface-container-lowest flex items-center justify-center overflow-hidden hover:border-light-primary';
-          photoBtn.innerHTML = `<img src="${currentPhoto}" alt="Location zone photo" class="w-full h-full object-cover" />`;
-          removePhotoBtn.hidden = false;
-        } else {
-          photoBtn.className = 'w-11 h-11 rounded-sm border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary flex items-center justify-center overflow-hidden';
-          photoBtn.innerHTML = '<span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>';
-          removePhotoBtn.hidden = true;
-        }
-      }
 
       nameInput.addEventListener('input', function () {
         headerTitle.textContent = nameInput.value.trim() || 'Location';
@@ -393,26 +357,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               : 'detail-icon-btn h-10 rounded-sm border border-light-outline-variant bg-light-surface-container-low text-light-on-surface flex items-center justify-center';
           });
         });
-      });
-
-      photoBtn.addEventListener('click', () => photoInput.click());
-      uploadBtn.addEventListener('click', () => photoInput.click());
-      removePhotoBtn.addEventListener('click', () => {
-        currentPhoto = '';
-        syncPhotoSlot();
-      });
-
-      photoInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (file) {
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            currentPhoto = ev.target.result;
-            syncPhotoSlot();
-          };
-          reader.readAsDataURL(file);
-        }
-        photoInput.value = '';
       });
 
       form.addEventListener('submit', function (e) {

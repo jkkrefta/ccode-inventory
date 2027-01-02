@@ -276,8 +276,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
           </div>
 
-          <input id="detail-pkg-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
-
           <div id="detail-packages-list" class="flex flex-col gap-gutter-xs">
             <!-- Rendered dynamically -->
           </div>
@@ -340,22 +338,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
-  <script data-stitch-original-script="b87745e63220799c===../../images/yogurt_cup_pkg.jpg">
+  <script>
     (function () {
       const packages = [
-        { size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrB3e2BD9wj5J4YjaEjJkgO_YGnZ8mQg9lVlBxFn2cK3dzssT2BzSzE6uUQYDN07gs06x1tHkb-ke7UZYkTkalqNlM-wiObRJNuQu5vYNWuD-eImTpp5zGoCcx_bmfK34j3n8tiLcARyoY7tGA0bZ2yOD3PNjEqfdpnwyYFi8eweLYCSRJVSlkjb6FaLUqHrpjxmNyVU-lm7bMRx-MG1_u3VSdIFpLKbloVWSTqZTzeCcU33jpZ80uFe', barcode: '0 41196 01011 4' },
-        { size: '500g tub', count: 1, photo: '', barcode: '0 41196 01012 1' }
+        { size: '150g cup', count: 3, barcode: '0 41196 01011 4', expiry: '2027-01-02' },
+        { size: '500g tub', count: 1, barcode: '0 41196 01012 1', expiry: '' }
       ];
 
       let activeLocation = 'Fridge';
-      let activePhotoIdx = null;
 
       const headerTitle = document.getElementById('header-item-title');
       const headerSubtitle = document.getElementById('header-item-subtitle');
       const nameInput = document.getElementById('detail-name-input');
       const totalBadge = document.getElementById('detail-total-badge');
       const packagesList = document.getElementById('detail-packages-list');
-      const pkgPhotoInput = document.getElementById('detail-pkg-photo-input');
       const saveToast = document.getElementById('save-toast');
       const saveToastText = document.getElementById('save-toast-text');
 
@@ -372,17 +368,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         packagesList.innerHTML = packages.map((pkg, idx) => `
           <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
             <div class="flex items-center gap-gutter-sm">
-              <button
-                type="button"
-                data-pkg-photo="${idx}"
-                aria-label="${pkg.photo ? 'Change packaging photo' : 'Add packaging photo'}"
-                class="w-10 h-10 rounded-xs overflow-hidden shrink-0 inline-flex items-center justify-center ${pkg.photo ? 'border border-light-outline-variant bg-light-surface-container-lowest' : 'border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary'}"
-              >
-                ${pkg.photo
-                  ? `<img src="${pkg.photo}" alt="${pkg.size || 'Packaging'} photo" class="w-full h-full object-cover" />`
-                  : `<span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>`
-                }
-              </button>
               <input
                 type="text"
                 value="${pkg.size}"
@@ -422,7 +407,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               ` : ''}
             </div>
 
-            <div class="flex items-center gap-gutter-xs pl-12">
+            <div class="flex items-center gap-gutter-xs">
               <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">barcode</span>
               <input
                 type="text"
@@ -440,6 +425,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_scanner</span>
               </a>
             </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">event</span>
+              <input
+                type="date"
+                value="${pkg.expiry}"
+                data-pkg-expiry="${idx}"
+                aria-label="Optional expiry date for package ${idx + 1}"
+                class="flex-1 min-w-0 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0"
+              />
+              ${pkg.expiry ? `
+                <button
+                  type="button"
+                  data-pkg-clear-expiry="${idx}"
+                  aria-label="Clear expiry date"
+                  class="w-7 h-7 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-variant inline-flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">close</span>
+                </button>
+              ` : `
+                <span class="px-gutter-xs font-body text-body-sm text-light-on-surface-variant shrink-0" data-design-text-token="body-sm">Optional</span>
+              `}
+            </div>
           </div>
         `).join('');
       }
@@ -449,24 +457,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       packagesList.addEventListener('input', function (e) {
         const idx = e.target.getAttribute('data-pkg-idx');
         const bIdx = e.target.getAttribute('data-pkg-barcode');
+        const eIdx = e.target.getAttribute('data-pkg-expiry');
         if (idx !== null) {
           packages[Number(idx)].size = e.target.value;
         }
         if (bIdx !== null) {
           packages[Number(bIdx)].barcode = e.target.value;
         }
+        if (eIdx !== null) {
+          packages[Number(eIdx)].expiry = e.target.value;
+          renderPackages();
+        }
       });
 
       packagesList.addEventListener('click', function (e) {
-        const photoBtn = e.target.closest('[data-pkg-photo]');
         const decBtn = e.target.closest('[data-pkg-dec]');
         const incBtn = e.target.closest('[data-pkg-inc]');
         const remBtn = e.target.closest('[data-pkg-remove]');
+        const clrExpBtn = e.target.closest('[data-pkg-clear-expiry]');
 
-        if (photoBtn) {
-          activePhotoIdx = Number(photoBtn.getAttribute('data-pkg-photo'));
-          pkgPhotoInput.click();
-        } else if (decBtn) {
+        if (decBtn) {
           const idx = Number(decBtn.getAttribute('data-pkg-dec'));
           if (packages[idx].count > 0) {
             packages[idx].count -= 1;
@@ -480,24 +490,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const idx = Number(remBtn.getAttribute('data-pkg-remove'));
           packages.splice(idx, 1);
           renderPackages();
+        } else if (clrExpBtn) {
+          const idx = Number(clrExpBtn.getAttribute('data-pkg-clear-expiry'));
+          packages[idx].expiry = '';
+          renderPackages();
         }
-      });
-
-      pkgPhotoInput.addEventListener('change', function (e) {
-        const file = e.target.files && e.target.files[0];
-        if (file && activePhotoIdx !== null) {
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            packages[activePhotoIdx].photo = ev.target.result;
-            renderPackages();
-          };
-          reader.readAsDataURL(file);
-        }
-        pkgPhotoInput.value = '';
       });
 
       document.getElementById('detail-add-pkg-btn').addEventListener('click', function () {
-        packages.push({ size: '', count: 1, photo: '', barcode: '' });
+        packages.push({ size: '', count: 1, barcode: '', expiry: '' });
         renderPackages();
       });
 
