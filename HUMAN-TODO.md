@@ -1,0 +1,5 @@
+- [ ] Carefully review spec.md
+- [ ] Create modular plan to build V1
+- [ ] Create walking skeleton
+- [ ] Bring in Ralph
+- [ ] Start implementation
