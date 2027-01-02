@@ -1,0 +1,3 @@
+- [X] Review C4 drawings
+- [X] Review and correct adr.md
+- [ ] Review, discuss and accept remaining adr.md

@@ -1,0 +1,782 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery Inventory — Kredens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C98A1A',
+        'success': '#236B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F2E0',
+        'on-success-container': '#0B3D22',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#4A2800',
+        'light-primary': '#00414C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#175966',
+        'light-on-primary-container': '#D7F6FF',
+        'light-secondary': '#815500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDC',
+        'light-on-secondary-container': '#442B00',
+        'light-tertiary': '#573207',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE1',
+        'light-on-tertiary-container': '#2D1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F8F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E3E3',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787B',
+        'light-outline-variant': '#BFC8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#95D0DF',
+        'dark-primary': '#95D0DF',
+        'dark-on-primary': '#00363F',
+        'dark-primary-container': '#175966',
+        'dark-on-primary-container': '#D7F6FF',
+        'dark-secondary': '#FFB94D',
+        'dark-on-secondary': '#442B00',
+        'dark-secondary-container': '#624000',
+        'dark-on-secondary-container': '#FFEEDC',
+        'dark-tertiary': '#F6BB86',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#653E13',
+        'dark-on-tertiary-container': '#FFEEE1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E3',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#373A3A',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2B',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E3',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CB',
+        'dark-outline': '#899295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E3',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#286673',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">Kredens</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Shared kitchen inventory</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="open-add-sheet-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Add item</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Hero Metric Summary Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section aria-label="Inventory summary" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant grid grid-cols-2 gap-gutter-md items-stretch">
+        <div class="flex flex-col justify-between gap-gutter-xs pr-gutter-sm border-r border-light-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">In stock</span>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="metric-total-items" class="font-display text-display-lg-mobile text-light-on-surface tabular-nums" data-design-text-token="display-lg-mobile">6</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">items</span>
+          </div>
+          <span id="metric-total-units" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">16 packs total</span>
+        </div>
+
+        <button id="quick-lowstock-btn" type="button" class="flex flex-col justify-between gap-gutter-xs text-left rounded-xs p-gutter-xs hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-sm text-warning flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory</span>
+            <span>Low stock</span>
+          </span>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="metric-lowstock-items" class="font-display text-display-lg-mobile text-warning tabular-nums" data-design-text-token="display-lg-mobile">2</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">items</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tap to filter</span>
+        </button>
+      </section>
+
+      <!-- Search & Tag Filter Controls -->
+      <section aria-label="Search and tag filters" class="flex flex-col gap-gutter-sm">
+        <!-- COMPONENT: searchbar-standard -->
+        <form id="inventory-search-form" data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center w-full rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm focus-within:border-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant mr-gutter-sm" aria-hidden="true">search</span>
+          <input id="search-input-01" type="search" aria-label="Search groceries" placeholder="Search groceries, tags, or locations..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+          <button id="clear-search-btn" type="button" aria-label="Clear search" hidden class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-light-on-surface ml-gutter-xs">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </form>
+
+        <!-- Horizontal Tag Filter Bar -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar py-gutter-xs" role="group" aria-label="Filter by tag">
+          <!-- Location Tags -->
+          <!-- COMPONENT: chip-action -->
+          <button data-filter-tag="Fridge" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">kitchen</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Fridge</span>
+          </button>
+
+          <button data-filter-tag="Freezer" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Freezer</span>
+          </button>
+
+          <button data-filter-tag="Pantry" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">shelves</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Pantry</span>
+          </button>
+
+          <button data-filter-tag="Counter" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">countertops</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Counter</span>
+          </button>
+
+          <!-- Stock & Packaging Tags -->
+          <button data-filter-tag="Low stock" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">inventory</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Low stock</span>
+          </button>
+
+          <button data-filter-tag="Multi-size" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">view_agenda</span>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Multi-size</span>
+          </button>
+
+          <!-- Category Tags -->
+          <button data-filter-tag="Produce" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Produce</span>
+          </button>
+
+          <button data-filter-tag="Dairy" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Dairy</span>
+          </button>
+
+          <button data-filter-tag="Protein" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Protein</span>
+          </button>
+
+          <button data-filter-tag="Grains" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Grains</span>
+          </button>
+        </div>
+
+        <!-- Active Filter Status Row -->
+        <div id="active-filter-row" hidden class="flex items-center justify-between gap-gutter-sm px-gutter-xs">
+          <span id="filter-count-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Showing 8 of 8 items</span>
+          <button id="clear-all-filters-btn" type="button" class="font-label text-label-sm text-light-primary hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+            <span data-design-text-token="label-sm">Clear filters</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Grocery Items List -->
+      <section aria-label="Grocery items" class="flex flex-col gap-gutter-sm">
+        <div id="grocery-list" class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Rendered dynamically from initial data + interactive updates -->
+        </div>
+
+        <!-- Empty Filter State -->
+        <div id="empty-state" hidden class="p-gutter-xl rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col items-center text-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant" aria-hidden="true">filter_alt_off</span>
+          <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">No matching groceries</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant max-w-prose" data-design-text-token="body-sm">Try removing one of your active tags or clearing the search bar.</p>
+          <button id="empty-clear-btn" type="button" class="mt-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+            <span data-design-text-token="label-sm">Clear filters</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Six-Tab Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="GroceryInventory.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-light-surface-variant text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inventory</span>
+      </a>
+
+      <a href="../expiration-tracker/ExpirationTracker.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <div class="relative inline-flex items-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span id="nav-expiring-badge" class="ml-0.5 px-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">5</span>
+        </div>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expiring</span>
+      </a>
+
+      <a href="../product-scanner/ProductScanner.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+
+      <a href="../manage-locations/ManageLocations.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shelves</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Locations</span>
+      </a>
+
+      <a href="../item-log/ItemLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+      </a>
+
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+    <input id="inv-pkg-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
+
+    <!-- Add Item Bottom Sheet -->
+    <div id="add-item-backdrop" hidden class="fixed inset-0 z-30 bg-light-on-surface/40 flex items-end justify-center">
+      <div id="add-item-sheet" role="dialog" aria-modal="true" aria-labelledby="add-sheet-title" class="w-full max-w-md rounded-t-xl bg-light-surface-container-lowest border-t border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="add-sheet-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Add grocery item</h2>
+          <!-- COMPONENT: button-icon -->
+          <button id="close-add-sheet-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close add item sheet" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <form id="add-item-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="new-item-name" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Item name</label>
+            <input id="new-item-name" type="text" required placeholder="e.g. Scallions" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-item-count" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Count</label>
+              <input id="new-item-count" type="number" min="1" value="1" required class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-item-unit" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Package / size</label>
+              <input id="new-item-unit" type="text" value="250g bag" placeholder="e.g. 500g tub, 1L carton" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-item-location" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Location</label>
+              <select id="new-item-location" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option value="Fridge">Fridge</option>
+                <option value="Freezer">Freezer</option>
+                <option value="Pantry">Pantry</option>
+                <option value="Counter">Counter</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="new-item-category" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Category tag</label>
+              <select id="new-item-category" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option value="Produce">Produce</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Protein">Protein</option>
+                <option value="Grains">Grains</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-gutter-lg py-gutter-md rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Save to inventory</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script data-stitch-original-script="b87745e63220799c===../../images/yogurt_cup_pkg.jpg">
+    (function () {
+      const locationIcons = {
+        Fridge: 'kitchen',
+        Freezer: 'ac_unit',
+        Pantry: 'shelves',
+        Counter: 'countertops'
+      };
+
+      const items = [
+        {
+          id: 1,
+          name: 'Greek Yogurt',
+          location: 'Fridge',
+          category: 'Dairy',
+          packages: [
+            { id: '1a', size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrB3e2BD9wj5J4YjaEjJkgO_YGnZ8mQg9lVlBxFn2cK3dzssT2BzSzE6uUQYDN07gs06x1tHkb-ke7UZYkTkalqNlM-wiObRJNuQu5vYNWuD-eImTpp5zGoCcx_bmfK34j3n8tiLcARyoY7tGA0bZ2yOD3PNjEqfdpnwyYFi8eweLYCSRJVSlkjb6FaLUqHrpjxmNyVU-lm7bMRx-MG1_u3VSdIFpLKbloVWSTqZTzeCcU33jpZ80uFe' },
+            { id: '1b', size: '500g tub', count: 1, photo: '' }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Baby Spinach',
+          location: 'Fridge',
+          category: 'Produce',
+          packages: [
+            { id: '2a', size: '140g bag', count: 1 },
+            { id: '2b', size: '280g clamshell', count: 1 }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Heirloom Tomatoes',
+          location: 'Counter',
+          category: 'Produce',
+          packages: [
+            { id: '3a', size: 'Loose pc', count: 4 }
+          ]
+        },
+        {
+          id: 4,
+          name: 'Arborio Rice',
+          location: 'Pantry',
+          category: 'Grains',
+          packages: [
+            { id: '4a', size: '1kg bag', count: 2 },
+            { id: '4b', size: '500g jar', count: 1 }
+          ]
+        },
+        {
+          id: 5,
+          name: 'Frozen Edamame',
+          location: 'Freezer',
+          category: 'Protein',
+          packages: [
+            { id: '5a', size: '400g bag', count: 2 }
+          ]
+        },
+        {
+          id: 6,
+          name: 'Parmigiano Reggiano',
+          location: 'Fridge',
+          category: 'Dairy',
+          packages: [
+            { id: '6a', size: '250g wedge', count: 1 }
+          ]
+        }
+      ];
+
+      const activeTags = new Set();
+      let searchQuery = '';
+
+      const listEl = document.getElementById('grocery-list');
+      const emptyEl = document.getElementById('empty-state');
+      const searchInput = document.getElementById('search-input-01');
+      const clearSearchBtn = document.getElementById('clear-search-btn');
+      const activeFilterRow = document.getElementById('active-filter-row');
+      const filterCountLabel = document.getElementById('filter-count-label');
+      const metricTotalItems = document.getElementById('metric-total-items');
+      const metricTotalUnits = document.getElementById('metric-total-units');
+      const metricLowstockItems = document.getElementById('metric-lowstock-items');
+
+      function getTotalCount(item) {
+        return item.packages.reduce((sum, p) => sum + p.count, 0);
+      }
+
+      function getItemTags(item) {
+        const tags = [item.location, item.category];
+        if (getTotalCount(item) <= 1) tags.push('Low stock');
+        if (item.packages.length > 1) tags.push('Multi-size');
+        return tags;
+      }
+
+      function updateMetrics() {
+        const inStock = items.filter(i => getTotalCount(i) > 0);
+        const totalPacks = inStock.reduce((sum, i) => sum + getTotalCount(i), 0);
+        const lowCount = inStock.filter(i => getTotalCount(i) <= 1).length;
+        metricTotalItems.textContent = String(inStock.length);
+        metricTotalUnits.textContent = totalPacks + (totalPacks === 1 ? ' pack total' : ' packs total');
+        metricLowstockItems.textContent = String(lowCount);
+      }
+
+      function syncTagButtons() {
+        document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+          const tag = btn.getAttribute('data-filter-tag');
+          const selected = activeTags.has(tag);
+          btn.setAttribute('aria-pressed', selected ? 'true' : 'false');
+          if (selected) {
+            btn.className = 'tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change';
+          } else {
+            btn.className = 'tag-filter-btn shrink-0 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change';
+          }
+        });
+      }
+
+      function renderList() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = items.filter(item => {
+          const tags = getItemTags(item);
+          if (activeTags.size > 0) {
+            for (const t of activeTags) {
+              if (!tags.includes(t)) return false;
+            }
+          }
+          if (q) {
+            const pkgText = item.packages.map(p => p.size).join(' ');
+            const haystack = (item.name + ' ' + item.location + ' ' + item.category + ' ' + pkgText).toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const hasFilter = activeTags.size > 0 || q.length > 0;
+        if (hasFilter) {
+          activeFilterRow.hidden = false;
+          filterCountLabel.textContent = 'Showing ' + filtered.length + ' of ' + items.length + ' items';
+        } else {
+          activeFilterRow.hidden = true;
+        }
+
+        listEl.innerHTML = '';
+        if (filtered.length === 0) {
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        filtered.forEach(item => {
+          const card = document.createElement('article');
+          card.setAttribute('data-component-id', 'card-action');
+          card.setAttribute('data-component-type', 'card');
+          card.setAttribute('data-component-variant', 'action');
+          card.className = 'p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm';
+
+          const locIcon = locationIcons[item.location] || 'inventory_2';
+          const totalCount = getTotalCount(item);
+          const lowStockBadge = totalCount <= 1
+            ? '<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Low stock</span>'
+            : '';
+
+          const packageRowsHtml = item.packages.map(pkg => `
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <button
+                  type="button"
+                  data-action="photo"
+                  data-id="${item.id}"
+                  data-pkg-id="${pkg.id}"
+                  aria-label="${pkg.photo ? 'Change ' + pkg.size + ' packaging photo' : 'Add ' + pkg.size + ' packaging photo'}"
+                  class="w-8 h-8 rounded-xs overflow-hidden shrink-0 inline-flex items-center justify-center ${pkg.photo ? 'border border-light-outline-variant bg-light-surface-container-lowest' : 'border border-dashed border-light-outline-variant bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary'}"
+                >
+                  ${pkg.photo
+                    ? `<img src="${pkg.photo}" alt="${pkg.size} packaging" class="w-full h-full object-cover" />`
+                    : `<span class="material-symbols-outlined text-body-md" aria-hidden="true">add_a_photo</span>`
+                  }
+                </button>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">${pkg.size}</span>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button
+                  data-action="dec"
+                  data-id="${item.id}"
+                  data-pkg-id="${pkg.id}"
+                  data-component-id="button-icon"
+                  data-component-type="button"
+                  data-component-variant="icon"
+                  type="button"
+                  aria-label="Decrease ${item.name} ${pkg.size} count"
+                  class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant active:scale-95 transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+                </button>
+                <span class="min-w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${pkg.count}</span>
+                <button
+                  data-action="inc"
+                  data-id="${item.id}"
+                  data-pkg-id="${pkg.id}"
+                  data-component-id="button-icon"
+                  data-component-type="button"
+                  data-component-variant="icon"
+                  type="button"
+                  aria-label="Increase ${item.name} ${pkg.size} count"
+                  class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant active:scale-95 transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          `).join('');
+
+          card.innerHTML = `
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <div class="min-w-0 flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">${item.name}</h2>
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-body-sm" aria-hidden="true">${locIcon}</span>
+                    <span>${item.location}</span>
+                  </span>
+                  <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">${item.category}</span>
+                  ${lowStockBadge}
+                </div>
+              </div>
+              <span class="shrink-0 font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${totalCount} total</span>
+            </header>
+            <div class="flex flex-col gap-gutter-xs">
+              ${packageRowsHtml}
+            </div>
+          `;
+          listEl.appendChild(card);
+        });
+      }
+
+      document.querySelectorAll('.tag-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tag = btn.getAttribute('data-filter-tag');
+          if (activeTags.has(tag)) {
+            activeTags.delete(tag);
+          } else {
+            activeTags.add(tag);
+          }
+          syncTagButtons();
+          renderList();
+        });
+      });
+
+      let pendingPhotoTarget = null;
+      const invPkgPhotoInput = document.getElementById('inv-pkg-photo-input');
+
+      listEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const id = Number(btn.getAttribute('data-id'));
+        const pkgId = btn.getAttribute('data-pkg-id');
+        const action = btn.getAttribute('data-action');
+        const target = items.find(i => i.id === id);
+        if (!target) return;
+        const pkg = target.packages.find(p => p.id === pkgId);
+        if (!pkg) return;
+        if (action === 'photo') {
+          pendingPhotoTarget = pkg;
+          invPkgPhotoInput.click();
+          return;
+        }
+        if (action === 'inc') pkg.count += 1;
+        if (action === 'dec' && pkg.count > 0) pkg.count -= 1;
+        updateMetrics();
+        renderList();
+      });
+
+      invPkgPhotoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file && pendingPhotoTarget) {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            pendingPhotoTarget.photo = ev.target.result;
+            renderList();
+          };
+          reader.readAsDataURL(file);
+        }
+        invPkgPhotoInput.value = '';
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.hidden = searchQuery.length === 0;
+        renderList();
+      });
+
+      document.getElementById('inventory-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.hidden = true;
+        renderList();
+      });
+
+      function clearAllFilters() {
+        activeTags.clear();
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.hidden = true;
+        syncTagButtons();
+        renderList();
+      }
+
+      document.getElementById('clear-all-filters-btn').addEventListener('click', clearAllFilters);
+      document.getElementById('empty-clear-btn').addEventListener('click', clearAllFilters);
+
+      document.getElementById('quick-lowstock-btn').addEventListener('click', () => {
+        if (activeTags.has('Low stock')) {
+          activeTags.delete('Low stock');
+        } else {
+          activeTags.add('Low stock');
+        }
+        syncTagButtons();
+        renderList();
+      });
+
+      const backdrop = document.getElementById('add-item-backdrop');
+      document.getElementById('open-add-sheet-btn').addEventListener('click', () => {
+        backdrop.hidden = false;
+      });
+      document.getElementById('close-add-sheet-btn').addEventListener('click', () => {
+        backdrop.hidden = true;
+      });
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) backdrop.hidden = true;
+      });
+
+      document.getElementById('add-item-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('new-item-name').value.trim();
+        if (!name) return;
+        const count = Math.max(1, Number(document.getElementById('new-item-count').value) || 1);
+        const size = document.getElementById('new-item-unit').value.trim() || '1 pack';
+        const location = document.getElementById('new-item-location').value;
+        const category = document.getElementById('new-item-category').value;
+
+        const existing = items.find(i => i.name.toLowerCase() === name.toLowerCase() && i.location === location);
+        if (existing) {
+          existing.packages.push({ id: String(Date.now()), size, count });
+        } else {
+          items.unshift({
+            id: Date.now(),
+            name,
+            location,
+            category,
+            packages: [{ id: String(Date.now()), size, count }]
+          });
+        }
+
+        e.target.reset();
+        document.getElementById('new-item-count').value = '1';
+        document.getElementById('new-item-unit').value = '250g bag';
+        backdrop.hidden = true;
+        updateMetrics();
+        renderList();
+      });
+
+      updateMetrics();
+      renderList();
+    })();
+  </script>
+
+
+</body></html>

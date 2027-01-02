@@ -1,6 +1,6 @@
 # Intent
 
-Build home inventory application
+Build home inventory application named **Kredens** (Polish for the kitchen cupboard).
 
 It should: 
 - allow you:

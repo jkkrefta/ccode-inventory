@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Item Details — Kredens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C98A1A',
+        'success': '#236B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F2E0',
+        'on-success-container': '#0B3D22',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#4A2800',
+        'light-primary': '#00414C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#175966',
+        'light-on-primary-container': '#D7F6FF',
+        'light-secondary': '#815500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDC',
+        'light-on-secondary-container': '#442B00',
+        'light-tertiary': '#573207',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE1',
+        'light-on-tertiary-container': '#2D1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F8F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E3E3',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787B',
+        'light-outline-variant': '#BFC8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#95D0DF',
+        'dark-primary': '#95D0DF',
+        'dark-on-primary': '#00363F',
+        'dark-primary-container': '#175966',
+        'dark-on-primary-container': '#D7F6FF',
+        'dark-secondary': '#FFB94D',
+        'dark-on-secondary': '#442B00',
+        'dark-secondary-container': '#624000',
+        'dark-on-secondary-container': '#FFEEDC',
+        'dark-tertiary': '#F6BB86',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#653E13',
+        'dark-on-tertiary-container': '#FFEEE1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E3',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#373A3A',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2B',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E3',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CB',
+        'dark-outline': '#899295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E3',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#286673',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <a href="../grocery-inventory/GroceryInventory.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to inventory" class="inline-flex items-center justify-center w-9 h-9 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 id="header-item-title" class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">Greek Yogurt</h1>
+          <p id="header-item-subtitle" class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 packs · Fridge</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="save-item-btn" form="edit-item-form" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">check</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Save</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Save Feedback Banner -->
+      <div id="save-toast" hidden class="px-gutter-md py-gutter-sm rounded-sm bg-success-container text-on-success-container border border-light-outline-variant flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+        <span id="save-toast-text" class="font-label text-label-sm" data-design-text-token="label-sm">Changes saved to inventory</span>
+      </div>
+
+      <form id="edit-item-form" class="flex flex-col gap-gutter-md">
+
+        <!-- Item Name & Location Card -->
+        <!-- COMPONENT: card-elevated -->
+        <section aria-label="Item details" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="detail-name-input" class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Item name</label>
+            <input id="detail-name-input" type="text" value="Greek Yogurt" required class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Storage location</span>
+            <div id="detail-location-pills" class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Storage location">
+              <button type="button" data-location="Fridge" aria-checked="true" role="radio" class="loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">kitchen</span>
+                <span data-design-text-token="label-sm">Fridge</span>
+              </button>
+
+              <button type="button" data-location="Freezer" aria-checked="false" role="radio" class="loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">ac_unit</span>
+                <span data-design-text-token="label-sm">Freezer</span>
+              </button>
+
+              <button type="button" data-location="Pantry" aria-checked="false" role="radio" class="loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">shelves</span>
+                <span data-design-text-token="label-sm">Pantry</span>
+              </button>
+
+              <button type="button" data-location="Counter" aria-checked="false" role="radio" class="loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">countertops</span>
+                <span data-design-text-token="label-sm">Counter</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Tags</span>
+            <div id="detail-tag-chips" class="flex flex-wrap gap-gutter-xs">
+              <button type="button" data-tag="Dairy" data-selected="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Dairy</span>
+              </button>
+
+              <button type="button" data-tag="Produce" data-selected="false" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Produce</span>
+              </button>
+
+              <button type="button" data-tag="Protein" data-selected="false" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Protein</span>
+              </button>
+
+              <button type="button" data-tag="Grains" data-selected="false" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-sm">
+                <span data-design-text-token="label-sm">Grains</span>
+              </button>
+
+              <button type="button" data-tag="Organic" data-selected="true" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" class="tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-sm">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span>
+                <span data-design-text-token="label-sm">Organic</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Packaging / Sizes & Counts Card -->
+        <!-- COMPONENT: card-elevated -->
+        <section aria-label="Packaging and counts" data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Packaging &amp; count</h2>
+              <span id="detail-total-badge" class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">4 total</span>
+            </div>
+            <button id="detail-add-pkg-btn" type="button" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary hover:underline shrink-0">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+              <span data-design-text-token="label-sm">Add size</span>
+            </button>
+          </div>
+
+          <input id="detail-pkg-photo-input" type="file" accept="image/*" capture="environment" class="hidden">
+
+          <div id="detail-packages-list" class="flex flex-col gap-gutter-xs">
+            <!-- Rendered dynamically -->
+          </div>
+        </section>
+
+        <!-- Linked Expiration Instances Summary -->
+        <a href="../expiration-tracker/ExpirationTracker.html" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-between gap-gutter-md transition-colors duration-state-change ease-state-change">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-10 h-10 rounded-sm bg-warning-container text-on-warning-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+            </div>
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Expiration instances</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 logged · Next expires Jan 02</span>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-title-md text-light-on-surface-variant shrink-0" aria-hidden="true">chevron_right</span>
+        </a>
+
+        <!-- Destructive Action -->
+        <button id="delete-item-btn" type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-md rounded-sm bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container hover:text-light-on-error-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Remove item from inventory</span>
+        </button>
+
+      </form>
+
+    </main>
+
+    <!-- Six-Tab Bottom Navigation (exact shell parity with sibling screens) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="../grocery-inventory/GroceryInventory.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-light-surface-variant text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inventory</span>
+      </a>
+
+      <a href="../expiration-tracker/ExpirationTracker.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <div class="relative inline-flex items-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span id="nav-expiring-badge" class="ml-0.5 px-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">5</span>
+        </div>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expiring</span>
+      </a>
+
+      <a href="../product-scanner/ProductScanner.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+
+      <a href="../manage-locations/ManageLocations.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shelves</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Locations</span>
+      </a>
+
+      <a href="../item-log/ItemLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+      </a>
+
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script data-stitch-original-script="b87745e63220799c===../../images/yogurt_cup_pkg.jpg">
+    (function () {
+      const packages = [
+        { size: '150g cup', count: 3, photo: 'https://lh3.googleusercontent.com/aida/ALJJyrB3e2BD9wj5J4YjaEjJkgO_YGnZ8mQg9lVlBxFn2cK3dzssT2BzSzE6uUQYDN07gs06x1tHkb-ke7UZYkTkalqNlM-wiObRJNuQu5vYNWuD-eImTpp5zGoCcx_bmfK34j3n8tiLcARyoY7tGA0bZ2yOD3PNjEqfdpnwyYFi8eweLYCSRJVSlkjb6FaLUqHrpjxmNyVU-lm7bMRx-MG1_u3VSdIFpLKbloVWSTqZTzeCcU33jpZ80uFe', barcode: '0 41196 01011 4' },
+        { size: '500g tub', count: 1, photo: '', barcode: '0 41196 01012 1' }
+      ];
+
+      let activeLocation = 'Fridge';
+      let activePhotoIdx = null;
+
+      const headerTitle = document.getElementById('header-item-title');
+      const headerSubtitle = document.getElementById('header-item-subtitle');
+      const nameInput = document.getElementById('detail-name-input');
+      const totalBadge = document.getElementById('detail-total-badge');
+      const packagesList = document.getElementById('detail-packages-list');
+      const pkgPhotoInput = document.getElementById('detail-pkg-photo-input');
+      const saveToast = document.getElementById('save-toast');
+      const saveToastText = document.getElementById('save-toast-text');
+
+      function updateHeaderSummary() {
+        const total = packages.reduce((sum, p) => sum + p.count, 0);
+        const name = nameInput.value.trim() || 'Item';
+        headerTitle.textContent = name;
+        headerSubtitle.textContent = `${total} pack${total === 1 ? '' : 's'} · ${activeLocation}`;
+        totalBadge.textContent = `${total} total`;
+      }
+
+      function renderPackages() {
+        updateHeaderSummary();
+        packagesList.innerHTML = packages.map((pkg, idx) => `
+          <div class="p-gutter-sm rounded-sm bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <button
+                type="button"
+                data-pkg-photo="${idx}"
+                aria-label="${pkg.photo ? 'Change packaging photo' : 'Add packaging photo'}"
+                class="w-10 h-10 rounded-xs overflow-hidden shrink-0 inline-flex items-center justify-center ${pkg.photo ? 'border border-light-outline-variant bg-light-surface-container-lowest' : 'border border-dashed border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface-variant hover:bg-light-surface-variant hover:text-light-primary'}"
+              >
+                ${pkg.photo
+                  ? `<img src="${pkg.photo}" alt="${pkg.size || 'Packaging'} photo" class="w-full h-full object-cover" />`
+                  : `<span class="material-symbols-outlined text-title-md" aria-hidden="true">add_a_photo</span>`
+                }
+              </button>
+              <input
+                type="text"
+                value="${pkg.size}"
+                data-pkg-idx="${idx}"
+                aria-label="Package size ${idx + 1}"
+                placeholder="e.g. 250g bag"
+                class="flex-1 min-w-0 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0"
+              />
+              <div class="inline-flex items-center gap-gutter-xs shrink-0">
+                <button
+                  type="button"
+                  data-pkg-dec="${idx}"
+                  aria-label="Decrease count"
+                  class="w-7 h-7 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant inline-flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">remove</span>
+                </button>
+                <span class="w-6 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">${pkg.count}</span>
+                <button
+                  type="button"
+                  data-pkg-inc="${idx}"
+                  aria-label="Increase count"
+                  class="w-7 h-7 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-variant inline-flex items-center justify-center"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">add</span>
+                </button>
+              </div>
+              ${packages.length > 1 ? `
+                <button
+                  type="button"
+                  data-pkg-remove="${idx}"
+                  aria-label="Remove package size"
+                  class="w-7 h-7 rounded-xs text-light-on-surface-variant hover:text-light-error inline-flex items-center justify-center shrink-0"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-gutter-xs pl-12">
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">barcode</span>
+              <input
+                type="text"
+                value="${pkg.barcode}"
+                data-pkg-barcode="${idx}"
+                aria-label="Package barcode ${idx + 1}"
+                placeholder="Add UPC / barcode"
+                class="flex-1 min-w-0 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface tabular-nums placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-0"
+              />
+              <a
+                href="../product-scanner/ProductScanner.html"
+                aria-label="Scan barcode for ${pkg.size || 'package'}"
+                class="w-7 h-7 rounded-xs bg-light-surface-container-lowest border border-light-outline-variant text-light-primary hover:bg-light-surface-variant inline-flex items-center justify-center shrink-0"
+              >
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_scanner</span>
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      nameInput.addEventListener('input', updateHeaderSummary);
+
+      packagesList.addEventListener('input', function (e) {
+        const idx = e.target.getAttribute('data-pkg-idx');
+        const bIdx = e.target.getAttribute('data-pkg-barcode');
+        if (idx !== null) {
+          packages[Number(idx)].size = e.target.value;
+        }
+        if (bIdx !== null) {
+          packages[Number(bIdx)].barcode = e.target.value;
+        }
+      });
+
+      packagesList.addEventListener('click', function (e) {
+        const photoBtn = e.target.closest('[data-pkg-photo]');
+        const decBtn = e.target.closest('[data-pkg-dec]');
+        const incBtn = e.target.closest('[data-pkg-inc]');
+        const remBtn = e.target.closest('[data-pkg-remove]');
+
+        if (photoBtn) {
+          activePhotoIdx = Number(photoBtn.getAttribute('data-pkg-photo'));
+          pkgPhotoInput.click();
+        } else if (decBtn) {
+          const idx = Number(decBtn.getAttribute('data-pkg-dec'));
+          if (packages[idx].count > 0) {
+            packages[idx].count -= 1;
+            renderPackages();
+          }
+        } else if (incBtn) {
+          const idx = Number(incBtn.getAttribute('data-pkg-inc'));
+          packages[idx].count += 1;
+          renderPackages();
+        } else if (remBtn) {
+          const idx = Number(remBtn.getAttribute('data-pkg-remove'));
+          packages.splice(idx, 1);
+          renderPackages();
+        }
+      });
+
+      pkgPhotoInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (file && activePhotoIdx !== null) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            packages[activePhotoIdx].photo = ev.target.result;
+            renderPackages();
+          };
+          reader.readAsDataURL(file);
+        }
+        pkgPhotoInput.value = '';
+      });
+
+      document.getElementById('detail-add-pkg-btn').addEventListener('click', function () {
+        packages.push({ size: '', count: 1, photo: '', barcode: '' });
+        renderPackages();
+      });
+
+      const locationPills = document.querySelectorAll('#detail-location-pills .loc-pill');
+      locationPills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          activeLocation = pill.getAttribute('data-location');
+          locationPills.forEach(function (p) {
+            p.setAttribute('aria-checked', 'false');
+            p.className = 'loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          });
+          pill.setAttribute('aria-checked', 'true');
+          pill.className = 'loc-pill px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary flex items-center gap-gutter-xs font-label text-label-sm transition-colors duration-state-change ease-state-change';
+          updateHeaderSummary();
+        });
+      });
+
+      document.querySelectorAll('#detail-tag-chips .tag-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const selected = chip.getAttribute('data-selected') === 'true';
+          const tag = chip.getAttribute('data-tag');
+          if (selected) {
+            chip.setAttribute('data-selected', 'false');
+            chip.className = 'tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant font-label text-label-sm';
+            chip.innerHTML = `<span data-design-text-token="label-sm">${tag}</span>`;
+          } else {
+            chip.setAttribute('data-selected', 'true');
+            chip.className = 'tag-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface-variant text-light-primary border border-light-primary font-label text-label-sm';
+            chip.innerHTML = `<span class="material-symbols-outlined text-body-sm" aria-hidden="true">check</span><span data-design-text-token="label-sm">${tag}</span>`;
+          }
+        });
+      });
+
+      document.getElementById('edit-item-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        saveToastText.textContent = `Saved ${headerTitle.textContent} (${headerSubtitle.textContent})`;
+        saveToast.hidden = false;
+      });
+
+      renderPackages();
+    })();
+  </script>
+
+
+
+</body></html>
