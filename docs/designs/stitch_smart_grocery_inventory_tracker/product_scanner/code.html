@@ -1,0 +1,549 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Scanner — Kredens</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C98A1A',
+        'success': '#236B42',
+        'on-success': '#FFFFFF',
+        'success-container': '#D6F2E0',
+        'on-success-container': '#0B3D22',
+        'warning': '#9A5B00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFE8C2',
+        'on-warning-container': '#4A2800',
+        'light-primary': '#00414C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#175966',
+        'light-on-primary-container': '#D7F6FF',
+        'light-secondary': '#815500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDC',
+        'light-on-secondary-container': '#442B00',
+        'light-tertiary': '#573207',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE1',
+        'light-on-tertiary-container': '#2D1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FA',
+        'light-on-background': '#191C1D',
+        'light-surface': '#F8F9FA',
+        'light-surface-dim': '#D9DADB',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F4',
+        'light-surface-container': '#EDEEEF',
+        'light-surface-container-high': '#E7E8E9',
+        'light-surface-container-highest': '#E1E3E3',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#DBE4E7',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#70787B',
+        'light-outline-variant': '#BFC8CB',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#95D0DF',
+        'dark-primary': '#95D0DF',
+        'dark-on-primary': '#00363F',
+        'dark-primary-container': '#175966',
+        'dark-on-primary-container': '#D7F6FF',
+        'dark-secondary': '#FFB94D',
+        'dark-on-secondary': '#442B00',
+        'dark-secondary-container': '#624000',
+        'dark-on-secondary-container': '#FFEEDC',
+        'dark-tertiary': '#F6BB86',
+        'dark-on-tertiary': '#4B2800',
+        'dark-tertiary-container': '#653E13',
+        'dark-on-tertiary-container': '#FFEEE1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E3',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#373A3A',
+        'dark-surface-container-lowest': '#0C0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2B',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E3',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CB',
+        'dark-outline': '#899295',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E3',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#286673',
+      },
+      borderRadius: {
+        'xs': '6px',
+        'sm': '8px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '14px',
+        'xl': '18px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Nunito"', 'sans-serif'],
+        'headline': ['"Nunito"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header (exact shell parity with sibling screens) -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-9 h-9 rounded-sm bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">kitchen</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface leading-tight" data-design-text-token="headline-md">Kredens</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Scan barcode or QR code</p>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <button id="manual-entry-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-95 transition-colors duration-state-change ease-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Add item</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Camera Viewfinder Frame -->
+      <section aria-label="Barcode and QR code camera viewfinder" class="rounded-md bg-light-inverse-surface text-light-inverse-on-surface border border-light-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-label text-label-sm text-light-inverse-on-surface flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">center_focus_weak</span>
+            <span id="viewfinder-prompt">Align barcode or QR code</span>
+          </span>
+          <button id="toggle-torch-btn" type="button" aria-pressed="false" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-on-surface-variant text-light-inverse-on-surface font-label text-label-sm hover:bg-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-sm" aria-hidden="true">flashlight_on</span>
+            <span data-design-text-token="label-sm">Torch</span>
+          </button>
+        </div>
+
+        <!-- Symbology Mode Selector -->
+        <div role="group" aria-label="Scanner code mode" class="grid grid-cols-3 gap-gutter-xs p-gutter-xs rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant">
+          <button type="button" data-scan-mode="all" aria-pressed="true" class="scan-mode-btn px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Bar + QR</span>
+          </button>
+          <button type="button" data-scan-mode="barcode" aria-pressed="false" class="scan-mode-btn px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-dark-on-surface-variant hover:text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Barcode</span>
+          </button>
+          <button type="button" data-scan-mode="qr" aria-pressed="false" class="scan-mode-btn px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-dark-on-surface-variant hover:text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">QR code</span>
+          </button>
+        </div>
+
+        <!-- Viewfinder Target Box -->
+        <div class="relative h-44 rounded-sm bg-dark-surface-container-lowest border border-dark-outline-variant flex flex-col items-center justify-center p-gutter-md">
+          <!-- Corner Brackets -->
+          <div id="viewfinder-reticle" class="w-56 h-24 relative flex items-center justify-center transition-all duration-state-change ease-state-change">
+            <span class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-dark-primary rounded-tl-xs"></span>
+            <span class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-dark-primary rounded-tr-xs"></span>
+            <span class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-dark-primary rounded-bl-xs"></span>
+            <span class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-dark-primary rounded-br-xs"></span>
+
+            <!-- Simulated Barcode / QR Code Graphic -->
+            <div class="flex items-center gap-gutter-md opacity-85" aria-hidden="true">
+              <span id="viewfinder-barcode-icon" class="material-symbols-outlined text-display-lg text-light-inverse-on-surface">barcode</span>
+              <span id="viewfinder-qr-icon" class="material-symbols-outlined text-display-lg text-light-inverse-on-surface">qr_code_2</span>
+            </div>
+            <!-- Scan Laser Line -->
+            <div class="absolute inset-x-2 top-1/2 h-0.5 bg-accent"></div>
+          </div>
+          <span id="viewfinder-upc" class="mt-gutter-sm font-mono text-mono-sm text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">UPC 0 41196 01012 1</span>
+        </div>
+
+        <!-- Quick Mode / Simulate Scan Action -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <button id="simulate-scan-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-primary text-dark-on-primary font-label text-label-sm hover:opacity-90 active:scale-95 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">qr_code_scanner</span>
+            <span data-design-text-token="label-sm">Scan next product</span>
+          </button>
+          <button id="enter-code-toggle-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-sm bg-dark-surface-container-high text-light-inverse-on-surface font-label text-label-sm hover:bg-dark-surface-container-highest transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">keyboard</span>
+            <span data-design-text-token="label-sm">Type code</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Manual Code Entry (hidden until Type code tapped) -->
+      <form id="manual-code-form" hidden class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-center gap-gutter-sm">
+        <input id="manual-upc-input" type="text" placeholder="Enter barcode or QR payload..." aria-label="Enter barcode or QR code" class="flex-1 rounded-sm bg-light-surface border border-light-outline-variant px-gutter-md py-gutter-xs font-mono text-mono-md text-light-on-surface focus:border-light-primary focus:ring-0">
+        <button type="submit" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">Lookup</span>
+        </button>
+      </form>
+
+      <!-- Detected Product Card -->
+      <!-- COMPONENT: card-action -->
+      <section aria-label="Detected product" class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Detected product</h2>
+          <div class="flex items-center gap-gutter-xs">
+            <span id="det-code-badge" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm" data-design-text-token="mono-sm">UPC</span>
+            <span id="scan-status-pill" class="px-gutter-sm py-gutter-xs rounded-xs bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Matched</span>
+          </div>
+        </div>
+
+        <article id="detected-product-card" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <h3 id="det-name" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Greek Yogurt</h3>
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span id="det-size" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">500g tub</span>
+                <span id="det-location" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">kitchen</span>
+                  <span>Fridge</span>
+                </span>
+                <span id="det-category" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Dairy</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button id="det-dec-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Decrease scanned count" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+              </button>
+              <span id="det-count" class="min-w-8 text-center font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">1</span>
+              <button id="det-inc-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Increase scanned count" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/60">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="det-expiry-input" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Instance date</label>
+              <input id="det-expiry-input" type="text" value="Jan 08" class="w-full rounded-sm bg-light-surface border border-light-outline-variant px-gutter-sm py-gutter-xs font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+            <div class="flex items-end">
+              <!-- COMPONENT: button-primary -->
+              <button id="save-scanned-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-sm bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container active:scale-95 transition-colors duration-state-change ease-state-change">
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Log to pantry</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Matched Products -->
+      <section aria-label="Matched products" class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Matched products</h2>
+          <span id="matched-count-pill" class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">4 matches</span>
+        </div>
+        <div id="matched-products-list" class="grid grid-cols-1 gap-gutter-xs">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Six-Tab Bottom Navigation (exact shell parity with sibling screens) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-sm grid grid-cols-6 gap-gutter-xs">
+      <a href="../grocery-inventory/GroceryInventory.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Inventory</span>
+      </a>
+
+      <a href="../expiration-tracker/ExpirationTracker.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <div class="relative inline-flex items-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">schedule</span>
+          <span id="nav-expiring-badge" class="ml-0.5 px-gutter-xs rounded-full bg-warning-container text-on-warning-container font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">5</span>
+        </div>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Expiring</span>
+      </a>
+
+      <a href="ProductScanner.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-light-surface-variant text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">qr_code_scanner</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Scan</span>
+      </a>
+
+      <a href="../manage-locations/ManageLocations.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">shelves</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Locations</span>
+      </a>
+
+      <a href="../item-log/ItemLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">history</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+      </a>
+
+      <a href="../settings/Settings.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-sm bg-transparent text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const catalog = [
+        { kind: 'barcode', format: 'UPC', code: '0 41196 01012 1', name: 'Greek Yogurt', size: '500g tub', location: 'Fridge', category: 'Dairy', dateStr: 'Jan 08' },
+        { kind: 'qr', format: 'QR', code: 'CP-QR-150G-0411', name: 'Greek Yogurt', size: '150g cup', location: 'Fridge', category: 'Dairy', dateStr: 'Jan 02' },
+        { kind: 'barcode', format: 'UPC', code: '0 78742 35118 4', name: 'Baby Spinach', size: '280g clamshell', location: 'Fridge', category: 'Produce', dateStr: 'Jan 03' },
+        { kind: 'qr', format: 'QR', code: 'CP-QR-RICE-8001', name: 'Arborio Rice', size: '1kg bag', location: 'Pantry', category: 'Grains', dateStr: 'Sep 20' }
+      ];
+
+      let scanMode = 'all';
+      let currentIdx = 0;
+      let count = 1;
+
+      const viewfinderUpc = document.getElementById('viewfinder-upc');
+      const viewfinderPrompt = document.getElementById('viewfinder-prompt');
+      const viewfinderReticle = document.getElementById('viewfinder-reticle');
+      const barcodeIcon = document.getElementById('viewfinder-barcode-icon');
+      const qrIcon = document.getElementById('viewfinder-qr-icon');
+      const detCodeBadge = document.getElementById('det-code-badge');
+      const detName = document.getElementById('det-name');
+      const detSize = document.getElementById('det-size');
+      const detLocation = document.getElementById('det-location');
+      const detCategory = document.getElementById('det-category');
+      const detCount = document.getElementById('det-count');
+      const detExpiryInput = document.getElementById('det-expiry-input');
+      const scanStatusPill = document.getElementById('scan-status-pill');
+      const matchedCountPill = document.getElementById('matched-count-pill');
+      const matchedList = document.getElementById('matched-products-list');
+      const modeButtons = document.querySelectorAll('.scan-mode-btn');
+
+      function getVisibleCatalog() {
+        if (scanMode === 'all') {
+          return catalog.map((item, idx) => ({ item, idx }));
+        }
+        return catalog
+          .map((item, idx) => ({ item, idx }))
+          .filter(({ item }) => item.kind === scanMode);
+      }
+
+      function renderViewfinderMode() {
+        modeButtons.forEach((btn) => {
+          const active = btn.dataset.scanMode === scanMode;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'scan-mode-btn px-gutter-sm py-gutter-xs rounded-xs bg-dark-primary text-dark-on-primary font-label text-label-sm transition-colors duration-state-change ease-state-change'
+            : 'scan-mode-btn px-gutter-sm py-gutter-xs rounded-xs bg-transparent text-dark-on-surface-variant hover:text-light-inverse-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change';
+        });
+
+        if (scanMode === 'barcode') {
+          viewfinderPrompt.textContent = 'Align UPC / EAN barcode';
+          viewfinderReticle.className = 'w-56 h-24 relative flex items-center justify-center transition-all duration-state-change ease-state-change';
+          barcodeIcon.hidden = false;
+          qrIcon.hidden = true;
+        } else if (scanMode === 'qr') {
+          viewfinderPrompt.textContent = 'Align QR code inside frame';
+          viewfinderReticle.className = 'w-28 h-28 relative flex items-center justify-center transition-all duration-state-change ease-state-change';
+          barcodeIcon.hidden = true;
+          qrIcon.hidden = false;
+        } else {
+          viewfinderPrompt.textContent = 'Align barcode or QR code';
+          viewfinderReticle.className = 'w-56 h-24 relative flex items-center justify-center transition-all duration-state-change ease-state-change';
+          barcodeIcon.hidden = false;
+          qrIcon.hidden = false;
+        }
+      }
+
+      function renderDetected() {
+        const p = catalog[currentIdx];
+        viewfinderUpc.textContent = p.format + ' ' + p.code;
+        detCodeBadge.textContent = p.format;
+        detName.textContent = p.name;
+        detSize.textContent = p.size;
+        detLocation.querySelector('span:last-child').textContent = p.location;
+        detCategory.textContent = p.category;
+        detExpiryInput.value = p.dateStr;
+        detCount.textContent = String(count);
+      }
+
+      function renderMatchedProducts() {
+        const visible = getVisibleCatalog();
+        matchedCountPill.textContent = visible.length + (visible.length === 1 ? ' match' : ' matches');
+        matchedList.innerHTML = '';
+        visible.forEach(({ item, idx }) => {
+          const isSelected = idx === currentIdx;
+          const row = document.createElement('button');
+          row.type = 'button';
+          row.className = isSelected
+            ? 'w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-primary flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change'
+            : 'w-full text-left p-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low flex items-center justify-between gap-gutter-sm transition-colors duration-state-change ease-state-change';
+          row.innerHTML = `
+            <div class="min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">${item.name}</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">${item.size}</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">${item.format} ${item.code} · ${item.location}</span>
+            </div>
+            <span class="${isSelected ? 'px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-variant text-light-primary font-label text-label-sm shrink-0' : 'px-gutter-sm py-gutter-xs rounded-xs bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm shrink-0'}" data-design-text-token="label-sm">${isSelected ? 'Selected' : 'Select'}</span>
+          `;
+          row.addEventListener('click', () => {
+            currentIdx = idx;
+            count = 1;
+            scanStatusPill.textContent = 'Matched';
+            renderDetected();
+            renderMatchedProducts();
+          });
+          matchedList.appendChild(row);
+        });
+      }
+
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          scanMode = btn.dataset.scanMode;
+          const visible = getVisibleCatalog();
+          if (visible.length && !visible.some((entry) => entry.idx === currentIdx)) {
+            currentIdx = visible[0].idx;
+            count = 1;
+          }
+          renderViewfinderMode();
+          renderDetected();
+          renderMatchedProducts();
+        });
+      });
+
+      document.getElementById('simulate-scan-btn').addEventListener('click', () => {
+        const visible = getVisibleCatalog();
+        const pos = visible.findIndex((entry) => entry.idx === currentIdx);
+        const nextEntry = visible[(pos + 1) % visible.length];
+        currentIdx = nextEntry.idx;
+        count = 1;
+        scanStatusPill.textContent = 'Matched';
+        renderDetected();
+        renderMatchedProducts();
+      });
+
+      document.getElementById('det-inc-btn').addEventListener('click', () => {
+        count += 1;
+        detCount.textContent = String(count);
+      });
+
+      document.getElementById('det-dec-btn').addEventListener('click', () => {
+        if (count > 1) {
+          count -= 1;
+          detCount.textContent = String(count);
+        }
+      });
+
+      document.getElementById('save-scanned-btn').addEventListener('click', () => {
+        scanStatusPill.textContent = 'Logged +' + count;
+      });
+
+      const manualForm = document.getElementById('manual-code-form');
+      document.getElementById('enter-code-toggle-btn').addEventListener('click', () => {
+        manualForm.hidden = !manualForm.hidden;
+      });
+      document.getElementById('manual-entry-btn').addEventListener('click', () => {
+        manualForm.hidden = false;
+        document.getElementById('manual-upc-input').focus();
+      });
+
+      manualForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const visible = getVisibleCatalog();
+        const pos = visible.findIndex((entry) => entry.idx === currentIdx);
+        currentIdx = visible[(pos + 1) % visible.length].idx;
+        count = 1;
+        scanStatusPill.textContent = 'Matched';
+        manualForm.hidden = true;
+        renderDetected();
+        renderMatchedProducts();
+      });
+
+      const torchBtn = document.getElementById('toggle-torch-btn');
+      torchBtn.addEventListener('click', () => {
+        const pressed = torchBtn.getAttribute('aria-pressed') === 'true';
+        torchBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+      });
+
+      renderViewfinderMode();
+      renderDetected();
+      renderMatchedProducts();
+    })();
+  </script>
+
+
+</body></html>
